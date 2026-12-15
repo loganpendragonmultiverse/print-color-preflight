@@ -5,7 +5,7 @@ updates:
   schedule:
     interval: weekly
     day: thursday
-    time: 05:30
+    time: '05:30'
     timezone: Etc/UTC
   open-pull-requests-limit: 5
   groups:
