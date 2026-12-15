@@ -1,13 +1,60 @@
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-
+- package-ecosystem: pip
+  directory: /
+  schedule:
+    interval: weekly
+    day: thursday
+    time: 05:30
+    timezone: Etc/UTC
+  open-pull-requests-limit: 5
+  groups:
+    test-tools:
+      patterns:
+      - pytest*
+      - coverage
+      - hypothesis
+      update-types:
+      - minor
+      - patch
+    quality:
+      patterns:
+      - ruff
+      - mypy*
+      - black
+      - isort
+      - pylint
+      update-types:
+      - minor
+      - patch
+    packaging:
+      patterns:
+      - setuptools
+      - wheel
+      - build
+      - hatch*
+      - twine
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: tuesday
+    time: '10:15'
+    timezone: Etc/UTC
+  open-pull-requests-limit: 5
+  groups:
+    codeql:
+      patterns:
+      - github/codeql-action*
+      update-types:
+      - minor
+      - patch
+    actions:
+      patterns:
+      - actions/*
+      update-types:
+      - minor
+      - patch
